@@ -1,0 +1,13 @@
+.DS_Store
+._*
+/dist/
+/.work/
+/轻传*.png
+/qingchuan
+/qingchuan.exe
+/轻传接收/
+*.part
+*.log
+.env
+.env.*
+__pycache__/

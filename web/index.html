@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轻传 · 局域网文件互传</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><img src="/logo.svg" alt="">轻传</div>
+ <div class="tools"><span id="status"><i></i><span>正在连接</span></span>
+ <span class="line"></span>
+ <button id="help" aria-label="使用帮助"><i data-icon="CircleHelp"></i><span>使用帮助</span></button>
+ <button id="exit" hidden><i data-icon="Power"></i><span>退出</span></button>
+ </div>
+</div></header>
+<main class="wrap">
+ <section id="waiting" class="card centered" hidden>
+  <img src="/plane.svg" class="hero" alt="">
+  <h1>等待对方确认</h1>
+  <p id="waitText"></p>
+  <strong id="match"></strong>
+  <p id="waitHint">请与对方核对这组数字，无需输入。</p>
+  <button id="withdraw" class="secondary">取消申请</button>
+ </section>
+ <section id="login" class="card centered" hidden>
+  <img src="/plane.svg" class="hero" alt="">
+  <h1>加入传输空间</h1><p>输入发起人页面上的 6 位连接码</p>
+  <form id="form">
+   <label>我的设备名称<input type="text" id="name" maxlength="32" required autocomplete="off"></label>
+   <label>连接码<input id="pin" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="000000" autocomplete="off"></label>
+   <div id="error" role="alert"></div>
+   <button class="primary">加入空间<i data-icon="ArrowRight"></i></button>
+  </form>
+ </section>
+ <section id="end" class="card centered" hidden><img class="hero" src="/plane.svg" alt=""><h1>共享已结束</h1><p>可以关闭此页面了</p></section>
+ <section id="room" hidden>
+  <div class="heading">
+   <div><h1>文件互传</h1><p>支持 Wi-Fi 和网线互传。空间内所有设备均可下载共享文件。</p></div>
+   <button id="people" class="pill"><i data-icon="Monitor"></i><span></span><i data-icon="ChevronDown"></i></button>
+  </div>
+  <section id="nearby" class="card" hidden>
+   <div class="row nearHead">
+    <h3><i data-icon="Laptop"></i>附近设备<span id="total"></span></h3>
+    <div class="buttons"><small id="myName"></small><button id="visibility"></button></div>
+   </div>
+   <div id="pending" aria-live="polite"></div>
+   <div id="peers"></div>
+   <p id="discoveryHint"></p>
+  </section>
+  <div class="grid">
+   <div id="drop" class="card">
+    <img src="/plane.svg" class="hero" alt="" draggable="false">
+    <h2>拖放文件到这里</h2>
+    <p>支持多文件传输，保持原始画质</p>
+    <button id="choose" class="primary"><i data-icon="Plus"></i>选择文件</button>
+    <input id="picker" type="file" multiple hidden>
+   </div>
+   <div id="invite" class="card side">
+    <div class="row"><h3><i data-icon="Wifi"></i>邀请设备</h3>
+     <button id="reset" title="更换连接码并结束当前共享"><i data-icon="RefreshCw"></i>换码</button>
+    </div>
+    <div class="details">
+     <div id="qrBox"><img id="qr" alt="扫码加入"></div>
+     <div class="creds">
+      <small>浏览器访问地址</small>
+      <button id="address" title="复制访问地址"><span></span><i data-icon="Copy"></i></button>
+      <small>连接码</small><strong id="code"></strong>
+     </div>
+    </div>
+    <button id="copy" class="secondary"><i data-icon="Link"></i>复制邀请链接</button>
+    <p id="hint">同事打开链接或扫码即可加入</p>
+   </div>
+   <div id="guest" class="card side" hidden>
+    <h3><i data-icon="Wifi"></i>已加入空间</h3>
+    <div class="host"><i data-icon="Monitor"></i><div><small>发起设备</small><b></b></div></div>
+    <small>我的设备</small><b></b>
+    <p>发送的文件会自动保存到发起人的电脑。</p>
+   </div>
+  </div>
+  <section id="history" class="card">
+   <div class="row head">
+    <nav><button data-tab="all" class="active">全部记录</button><button data-tab="out">已发送</button><button data-tab="in">已接收</button></nav>
+    <div class="buttons">
+     <button id="zip" hidden><i data-icon="Archive"></i>打包下载</button>
+     <button id="folder"><i data-icon="FolderOpen"></i><span>接收文件夹</span></button>
+    </div>
+   </div>
+   <div id="list"></div>
+   <div id="empty">
+    <i data-icon="Inbox"></i><span>暂无传输记录</span>
+   </div>
+  </section>
+  <footer><i data-icon="ShieldCheck"></i>文件仅在局域网内传输，不经过云端</footer>
+ </section>
+</main>
+<dialog><div class="row"><h3></h3><button id="close" aria-label="关闭"><i data-icon="X"></i></button></div><div id="body"></div><div id="actions"><button id="cancel">取消</button><button id="ok" class="primary">知道了</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

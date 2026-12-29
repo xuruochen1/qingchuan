@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.qingchuan.transfer</string>
+<key>CFBundleName</key><string>轻传</string>
+<key>CFBundleDisplayName</key><string>轻传</string>
+<key>CFBundleExecutable</key><string>QingChuan</string>
+<key>CFBundleIconFile</key><string>Light.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.1.0</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>LSUIElement</key><true/>
+<key>NSLocalNetworkUsageDescription</key><string>在局域网发现附近电脑，经确认或使用连接码后互传文件。</string>
+<key>NSDownloadsFolderUsageDescription</key><string>将收到的文件保存到下载目录中的轻传接收文件夹。</string>
+</dict></plist>
